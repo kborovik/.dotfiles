@@ -172,7 +172,7 @@ if status is-interactive
             end
         end
     end
-    for cmd in acu acu-walk mailpilot talos
+    for cmd in acu
         complete --no-files --command $cmd --arguments "(__click_complete $cmd)"
     end
 

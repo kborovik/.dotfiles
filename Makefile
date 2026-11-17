@@ -150,8 +150,8 @@ base: tools $(fish_bin) gpg $(git_bin) $(riff_bin) $(vim_bin) $(gitui_bin) $(glo
 	/bin/ln -fs $(CURDIR)/glamour/glamour-custom.json $(HOME)/Library/Preferences/glow/glamour-custom.json
 	$(MAKE) fish-completions
 
-# bat/glow/uv: Homebrew vendor completions. grok/wrangler: generate when installed.
-fish-completions: ## Generate optional fish completions (grok, wrangler)
+# bat/glow/uv: Homebrew vendor completions. grok/wrangler/azd: generate when installed.
+fish-completions: ## Generate optional fish completions (grok, wrangler, azd)
 	$(call header,fish - Completions)
 	if command -v grok >/dev/null 2>&1; then \
 		grok completions fish > $(CURDIR)/fish/completions/grok.fish; \
@@ -166,6 +166,13 @@ fish-completions: ## Generate optional fish completions (grok, wrangler)
 	else \
 		rm -f $(CURDIR)/fish/completions/wrangler.fish; \
 		echo "  wrangler not installed — skipped"; \
+	fi
+	if command -v azd >/dev/null 2>&1; then \
+		azd completion fish > $(CURDIR)/fish/completions/azd.fish; \
+		echo "  azd.fish regenerated"; \
+	else \
+		rm -f $(CURDIR)/fish/completions/azd.fish; \
+		echo "  azd not installed — skipped"; \
 	fi
 
 # Fish and bash must build the same PATH from paths; fish_user_paths must stay unset.

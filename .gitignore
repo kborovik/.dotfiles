@@ -5,6 +5,7 @@
 .firecrawl/
 fish/fish_variables
 # Generated / vendor-shadowing completions (see `make fish-completions`)
+fish/completions/azd.fish
 fish/completions/bat.fish
 fish/completions/glow.fish
 fish/completions/grok.fish

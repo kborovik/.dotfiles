@@ -3,12 +3,11 @@
 set background=dark
 hi clear
 
-if exists('syntax on')
+if exists('syntax_on')
     syntax reset
 endif
 
 let g:colors_name='catppuccin_macchiato'
-set t_Co=256
 
 let s:rosewater = "#F4DBD6"
 let s:flamingo = "#F0C6C6"

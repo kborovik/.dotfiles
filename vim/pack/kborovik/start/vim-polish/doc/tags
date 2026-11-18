@@ -1,0 +1,15 @@
+:OptimizePrompt	polish.txt	/*:OptimizePrompt*
+:Proofread	polish.txt	/*:Proofread*
+g:polish_api_key	polish.txt	/*g:polish_api_key*
+g:polish_api_key_file	polish.txt	/*g:polish_api_key_file*
+g:polish_max_tokens	polish.txt	/*g:polish_max_tokens*
+g:polish_model	polish.txt	/*g:polish_model*
+polish-<F2>	polish.txt	/*polish-<F2>*
+polish-<S-F2>	polish.txt	/*polish-<S-F2>*
+polish-commands	polish.txt	/*polish-commands*
+polish-configuration	polish.txt	/*polish-configuration*
+polish-contents	polish.txt	/*polish-contents*
+polish-introduction	polish.txt	/*polish-introduction*
+polish-mappings	polish.txt	/*polish-mappings*
+polish-requirements	polish.txt	/*polish-requirements*
+polish.txt	polish.txt	/*polish.txt*

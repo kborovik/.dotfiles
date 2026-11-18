@@ -1,6 +1,8 @@
 " General Settings
 set nocompatible
 set updatetime=100
+set hidden
+set nrformats-=octal
 
 " Convert TAB to spaces (2)
 set autoindent
@@ -12,6 +14,9 @@ set tabstop=2
 filetype on
 filetype indent on
 filetype plugin on
+
+" Built-in comment plugin (gc, gcc)
+packadd! comment
 
 " Set color scheme
 set termguicolors
@@ -84,7 +89,6 @@ endif
 " Enable command menu's
 set wildmenu
 set wildmode=full
-source $VIMRUNTIME/menu.vim
 
 " Configure info settings
 set number relativenumber
@@ -102,8 +106,22 @@ set scrolloff=9
 set sidescrolloff=9
 set whichwrap=b,s,<,>
 
-" Set swap dir
-set directory=/tmp
+" Keep swap and undo files in ~/.local/state/vim (outside the dotfiles repo)
+let s:state_dir = expand('~/.local/state/vim')
+for s:name in ['swap', 'undo']
+  if !isdirectory(s:state_dir . '/' . s:name)
+    call mkdir(s:state_dir . '/' . s:name, 'p', 0700)
+  endif
+endfor
+let &directory = s:state_dir . '/swap//'
+let &undodir = s:state_dir . '/undo'
+set undofile
+
+" Never persist undo or swap for temp files (pass edit, sudoedit)
+augroup no_persist_tmp
+  autocmd!
+  autocmd BufNewFile,BufReadPre /tmp/*,/private/tmp/*,/var/folders/*,/private/var/folders/* setlocal noundofile noswapfile
+augroup END
 
 " Enable backspace
 set backspace=indent,eol,start

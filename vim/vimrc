@@ -25,15 +25,6 @@ endif
 " Set custom leader key
 map <Space> <Leader>
 
-" Helix-style g-prefixed motions
-nmap gh 0
-nmap gl $
-nmap gs ^
-nmap gt H
-nmap gc M
-nmap gb L
-nmap g. '.
-
 " Register
 nmap <Leader>gr :registers <CR>
 

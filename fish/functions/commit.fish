@@ -71,7 +71,7 @@ function commit --description 'git commit staged changes via Gemini'
         }
     }' | string collect)
 
-    set -l model gemini-3.7-flash
+    set -l model gemini-3.8-flash
     set -l url "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"
 
     set -l response (curl -sS --fail-with-body \

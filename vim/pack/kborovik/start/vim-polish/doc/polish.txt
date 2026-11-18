@@ -55,9 +55,9 @@ g:polish_api_key_file~
 <
                                                                  *g:polish_model*
 g:polish_model~
-    Gemini model id. Default: 'gemini-3.7-flash'
+    Gemini model id. Default: 'gemini-3.8-flash'
 >
-    let g:polish_model = 'gemini-3.7-flash'
+    let g:polish_model = 'gemini-3.8-flash'
 <
                                                             *g:polish_max_tokens*
 g:polish_max_tokens~

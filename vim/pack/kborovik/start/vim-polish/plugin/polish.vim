@@ -17,7 +17,7 @@ if !exists('g:polish_api_key_file')
 endif
 
 if !exists('g:polish_model')
-  let g:polish_model = 'gemini-3.7-flash'
+  let g:polish_model = 'gemini-3.8-flash'
 endif
 
 if !exists('g:polish_max_tokens')

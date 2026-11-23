@@ -54,6 +54,7 @@ nmap <S-F2> :OptimizePrompt<CR>
 vmap <S-F2> :'<,'>OptimizePrompt<CR>
 
 " Map spell settings
+set spell
 set spelllang=en_us
 nmap <F3> :set spell! spell? <CR>
 nmap <Leader>sn ]s

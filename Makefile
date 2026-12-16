@@ -1,6 +1,6 @@
 .SILENT:
 .EXPORT_ALL_VARIABLES:
-.PHONY: default help init base tools zed claude grok opencode pgsql ssh
+.PHONY: default help init base tools zed claude grok opencode ollama droid pgsql ssh
 .PHONY: fish fish-completions path-check gpg git vim gitui glamour api-keys
 .PHONY: git-credentials-load git-credentials-save commit prompt ssh-save ssh-encrypt gpg-encrypt
 
@@ -290,6 +290,38 @@ opencode: $(opencode_bin) ## Install opencode
 		rm -f $(opencode_dir)/scripts/$$name; \
 		/bin/ln -fs $$f $(opencode_dir)/scripts/$$name; \
 	done
+
+###############################################################################
+# Ollama
+###############################################################################
+
+ollama_bin := /opt/homebrew/bin/ollama
+ollama_app_bin := /Applications/Ollama.app/Contents/Resources/ollama
+
+$(ollama_app_bin):
+	$(call header,Ollama - Install)
+	brew install --cask ollama-app
+
+$(ollama_bin): $(ollama_app_bin)
+	/bin/ln -fs $(ollama_app_bin) $(ollama_bin)
+
+ollama: $(ollama_bin) ## Install Ollama
+
+###############################################################################
+# Droid
+###############################################################################
+
+droid_bin := $(HOME)/.local/bin/droid
+droid_model := deepseek-v4.1-flash:cloud
+
+$(droid_bin):
+	$(call header,Droid - Install)
+	curl -fsSL https://app.factory.ai/cli | sh
+
+droid: $(droid_bin) ollama ## Install Droid CLI and configure Ollama model
+	$(call header,Droid - Configure)
+	# --config is interactive; launching with --version writes droid's settings and exits.
+	ollama launch droid --model $(droid_model) -y -- --version
 
 ###############################################################################
 # PostgreSQL

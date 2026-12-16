@@ -23,6 +23,8 @@ make base     # Install base tools
 | `make base`   | Fish, Git, Vim, GPG, gitui, coreutils, gnu-sed, jq, pass, gh |
 | `make zed`    | Zed editor with Vim mode and Claude integration              |
 | `make claude` | Claude Code CLI with custom GitHub skills                    |
+| `make ollama` | Ollama app with `ollama` CLI on PATH                         |
+| `make droid`  | Droid CLI configured to use Ollama `deepseek-v4.1-flash:cloud` |
 | `make pgsql`  | PostgreSQL 18 with pgcli and performance tuning              |
 | `make ssh`    | SSH config and keys from pass                                |
 

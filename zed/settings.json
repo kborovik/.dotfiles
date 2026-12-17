@@ -18,6 +18,7 @@
     "active_encoding_button": "non_utf8"
   },
   "default_open_behavior": "existing_window",
+  "restore_on_startup": "launchpad",
   "reveal_if_open": true,
   "markdown_preview": {
     "code_font_family": "IBM Plex Mono",

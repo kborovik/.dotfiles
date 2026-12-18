@@ -36,7 +36,7 @@ make base     # Install base tools
 ├── fish/           # Fish shell config
 ├── vim/            # Vim config and plugins
 ├── zed/            # Zed editor config
-├── claude/         # Claude Code settings and skills
+├── claude/         # Claude Code settings, user memory and skills
 ├── gitui/          # gitui theme and keybindings
 ├── gnupg/          # GPG config
 ├── ssh/            # SSH config

@@ -239,6 +239,7 @@ claude: $(claude_bin) ## Install Claude Code
 	$(call header,Claude Code - Configure)
 	mkdir -p $(claude_dir) $(claude_dir)/skills
 	/bin/ln -fs $(CURDIR)/claude/settings.json $(claude_dir)/settings.json
+	/bin/ln -fs $(CURDIR)/claude/CLAUDE.md $(claude_dir)/CLAUDE.md
 	/bin/ln -fs $(CURDIR)/claude/statusline-command.sh $(claude_dir)/statusline-command.sh
 	rm -f $(claude_dir)/skills/rephrase && /bin/ln -fs $(CURDIR)/claude/skills/rephrase $(claude_dir)/skills/rephrase
 

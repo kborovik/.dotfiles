@@ -7,17 +7,11 @@
     }
   },
   "mcp": {
-    "tavily": {
-      "type": "remote",
-      "url": "https://mcp.tavily.com/mcp/"
-    },
-    "firecrawl": {
-      "type": "remote",
-      "url": "https://mcp.firecrawl.dev/v2/mcp"
-    },
-    "twenty": {
-      "type": "remote",
-      "url": "https://crm.lab5.ca/mcp"
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp"
+      }
     }
   }
 }

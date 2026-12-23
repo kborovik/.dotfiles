@@ -29,7 +29,7 @@
   "show_completions_on_input": false,
   "preferred_line_length": 120,
   "cli_default_open_behavior": "existing_window",
-  "diff_view_style": "unified",
+  "diff_view_style": "split",
   "debugger": {
     "button": false,
   },
@@ -61,6 +61,11 @@
     },
   ],
   "agent": {
+    "commit_message_model": {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "enable_thinking": false
+    },
     "threads_sidebar": {
       "position": "right",
       "default_width": 400.0

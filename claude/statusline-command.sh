@@ -1,5 +1,5 @@
 #!/bin/sh
-# Claude Code statusline: dir | branch #PR | git counts | context usage
+# Claude Code statusline: dir | branch | git counts | context usage
 #
 # Claude Code sends session data as JSON on stdin and shows what this prints.
 # It runs the script often and cancels a slow run, so start few processes.
@@ -8,17 +8,11 @@
 # One field per line, in the order of the `read` calls below.
 fields=$(jq -r '
   .cwd // "",
-  .pr.number // "",
-  .pr.url // "",
-  .pr.review_state // "",
   (.context_window.used_percentage | if . == null then "" else round end)
 ')
 
 {
   IFS= read -r cwd
-  IFS= read -r pr
-  IFS= read -r pr_url
-  IFS= read -r pr_state
   IFS= read -r ctx
 } <<EOF
 $fields
@@ -28,15 +22,12 @@ EOF
 dir=${cwd##*/}
 [ -n "$dir" ] || dir=$cwd
 
-# Real ESC and BEL bytes. They let `printf '%s'` print the line, which, unlike
-# `%b`, never reinterprets backslashes in branch or directory names.
+# Real ESC byte. It lets `printf '%s'` print the line, which, unlike `%b`,
+# never reinterprets backslashes in branch or directory names.
 ESC=$(printf '\033')
-BEL=$(printf '\007')
-LINK="${ESC}]8;;" # OSC 8 hyperlink: LINK url BEL text LINK BEL
 
 # Catppuccin Macchiato, same roles as fish __fish_git_prompt_color_*
 RED="${ESC}[38;2;237;135;150m"    # ed8796
-PEACH="${ESC}[38;2;245;169;127m"  # f5a97f
 YELLOW="${ESC}[38;2;238;212;159m" # eed49f
 GREEN="${ESC}[38;2;166;218;149m"  # a6da95
 TEAL="${ESC}[38;2;139;213;202m"   # 8bd5ca
@@ -75,21 +66,8 @@ $porcelain
 EOF
 
   [ "$branch" = "(detached)" ] && branch=$(printf '%.7s' "$oid")
+  # No PR number here: the built-in Claude Code footer already shows it.
   out="${out}  ${TEAL}${branch}${RESET}"
-
-  # Claude Code finds the open PR. Colors match the PR badge in its footer.
-  if [ -n "$pr" ]; then
-    case $pr_state in
-      approved) color=$GREEN ;;
-      pending) color=$YELLOW ;;
-      changes_requested) color=$RED ;;
-      draft) color=$GRAY ;;
-      *) color=$PEACH ;;
-    esac
-    label="#${pr}"
-    [ -n "$pr_url" ] && label="${LINK}${pr_url}${BEL}${label}${LINK}${BEL}"
-    out="${out} ${color}${label}${RESET}"
-  fi
 
   [ "$ahead" -gt 0 ] && out="${out}  ${BLUE}↑${ahead}${RESET}"
   [ "$behind" -gt 0 ] && out="${out}  ${BLUE}↓${behind}${RESET}"
